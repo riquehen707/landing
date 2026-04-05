@@ -1,0 +1,62 @@
+@use "../../_styles/mixins" as mixins;
+
+.iconBadge {
+  @include mixins.icon-badge;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.sectionHeader {
+  max-width: 48rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.eyebrow {
+  @include mixins.eyebrow;
+}
+
+.title {
+  @include mixins.heading(clamp(2rem, 2.8vw, 3rem));
+}
+
+.description {
+  @include mixins.body-copy(1rem, 1.9);
+
+  @media (min-width: 640px) {
+    font-size: 1.125rem;
+  }
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  transition: color 200ms ease;
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+
+.inlineIcon {
+  width: 1rem;
+  height: 1rem;
+}

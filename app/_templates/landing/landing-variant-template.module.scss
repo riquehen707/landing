@@ -1,0 +1,173 @@
+@use "../../_styles/mixins" as mixins;
+
+.page {
+  padding-bottom: 6rem;
+}
+
+.section,
+.sectionCompact {
+  @include mixins.container;
+}
+
+.sectionCompact {
+  padding-top: 0.5rem;
+}
+
+.section {
+  padding-top: 3rem;
+}
+
+.heroSurface,
+.footerSurface {
+  @include mixins.strong-panel(2rem, 2.25rem);
+  overflow: hidden;
+
+  @media (min-width: 1024px) {
+    padding: 3rem;
+  }
+}
+
+.heroInner {
+  display: grid;
+  gap: 2rem;
+}
+
+.heroGrid,
+.footerGrid,
+.proofGrid,
+.bottomGrid {
+  display: grid;
+  gap: 2rem;
+}
+
+.heroGrid {
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    align-items: end;
+  }
+}
+
+.heroCopy,
+.footerCopy,
+.faqColumn,
+.relatedColumn {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.heroEyebrow,
+.footerEyebrow {
+  @include mixins.eyebrow;
+}
+
+.heroTitle {
+  @include mixins.heading(clamp(2.75rem, 5vw, 4.5rem));
+  max-width: 56rem;
+}
+
+.heroDescription,
+.footerDescription {
+  @include mixins.body-copy(1.125rem, 1.9);
+  max-width: 42rem;
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.solidButton {
+  @include mixins.button-solid;
+}
+
+.outlineButton {
+  @include mixins.button-outline;
+}
+
+.heroMetrics,
+.messageGrid,
+.flowGrid,
+.experimentGrid,
+.relatedGrid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.heroMetrics {
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.messageGrid {
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.spanTwo {
+  @media (min-width: 1024px) {
+    grid-column: span 2;
+  }
+}
+
+.flowGrid {
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.proofGrid {
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.experimentGrid {
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.bottomGrid {
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+}
+
+.footerGrid {
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.footerTitle {
+  @include mixins.heading(clamp(2rem, 3vw, 3rem));
+  max-width: 48rem;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.statusIcon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent-strong);
+}
