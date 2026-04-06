@@ -1,48 +1,42 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
-import { LandingVariantTemplate } from "@/app/_templates/landing/landing-variant-template";
+import { PsychologistsLanding } from "@/app/components/psychologists-landing/psychologists-landing";
 import {
-  getAllLandingParams,
-  getLandingVariant,
-  getSiblingLandingVariants,
+  buildLandingContext,
   type LandingRouteParams,
-} from "@/app/_lib/landing-data";
+} from "@/app/components/psychologists-landing/psychologists-landing-content";
 
-type Props = {
+type DynamicLandingPageProps = {
   params: Promise<LandingRouteParams>;
 };
 
-export function generateStaticParams() {
-  return getAllLandingParams();
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const variant = getLandingVariant(await params);
-
-  if (!variant) {
-    return {
-      title: "Variação não encontrada",
-    };
-  }
+export async function generateMetadata({
+  params,
+}: DynamicLandingPageProps): Promise<Metadata> {
+  const context = buildLandingContext(await params);
 
   return {
-    title: variant.seoTitle,
-    description: variant.seoDescription,
+    title: context.seoTitle,
+    description: context.seoDescription,
+    keywords: context.keywords,
+    openGraph: {
+      title: context.seoTitle,
+      description: context.seoDescription,
+      type: "website",
+      locale: "pt_BR",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: context.seoTitle,
+      description: context.seoDescription,
+    },
   };
 }
 
-export default async function LandingVariantPage({ params }: Props) {
-  const variant = getLandingVariant(await params);
+export default async function DynamicLandingPage({
+  params,
+}: DynamicLandingPageProps) {
+  const context = buildLandingContext(await params);
 
-  if (!variant) {
-    notFound();
-  }
-
-  return (
-    <LandingVariantTemplate
-      variant={variant}
-      relatedVariants={getSiblingLandingVariants(variant)}
-    />
-  );
+  return <PsychologistsLanding context={context} />;
 }

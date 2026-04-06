@@ -1,20 +1,16 @@
-import { HomePageTemplate } from "@/app/_templates/home/home-page-template";
-import {
-  getFeaturedLandingVariants,
-  niches,
-  offers,
-  totalVariantCount,
-  trafficContexts,
-} from "@/app/_lib/landing-data";
+import type { Metadata } from "next";
 
-export default function Home() {
-  return (
-    <HomePageTemplate
-      featuredVariants={getFeaturedLandingVariants()}
-      niches={niches}
-      offers={offers}
-      trafficContexts={trafficContexts}
-      totalVariantCount={totalVariantCount}
-    />
-  );
+import { PsychologistsLanding } from "@/app/components/psychologists-landing/psychologists-landing";
+import { buildLandingContext } from "@/app/components/psychologists-landing/psychologists-landing-content";
+
+export const metadata: Metadata = {
+  title: "Psicólogas com agenda previsível",
+  description:
+    "Landing page desenhada para psicólogas que querem mais pacientes, agenda organizada e comunicação ética.",
+};
+
+export default function HomePage() {
+  const context = buildLandingContext();
+
+  return <PsychologistsLanding context={context} />;
 }

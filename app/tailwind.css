@@ -1,1 +1,55 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink-950: #142321;
+  --color-ink-900: #1f322f;
+  --color-ink-800: #314945;
+  --color-sage-500: #5d7c6a;
+  --color-sage-400: #83a590;
+  --color-sage-300: #a8c4b2;
+  --color-clay-600: #9b5a3d;
+  --color-clay-500: #bf6f4b;
+  --color-clay-300: #ddb297;
+  --color-sand-100: #efe4d5;
+  --color-sand-50: #f7f1e8;
+  --color-cream-50: #fcf8f1;
+  --shadow-panel: 0 30px 80px -42px rgba(20, 35, 33, 0.32);
+}
+
+@layer base {
+  :root {
+    --shell-width: 79rem;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink-950;
+  }
+}
+
+@layer utilities {
+  .shell {
+    @apply mx-auto w-full max-w-[var(--shell-width)] px-5 md:px-8 lg:px-10;
+  }
+
+  .section-space {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink-950/10 bg-white/75 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-ink-900/[0.68] backdrop-blur-sm;
+  }
+
+  .panel {
+    @apply rounded-[2rem] border border-white/70 bg-white/[0.76] backdrop-blur-xl;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .body-copy {
+    @apply text-base leading-7 text-ink-900/[0.72] md:text-lg md:leading-8;
+  }
+
+  .display-font {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-feature-settings: "ss01" 1, "cv10" 1;
+  }
+}
